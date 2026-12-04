@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- StackPane: puts the background image behind and the menu on top of it -->
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.example.cincuentazo.controllers.MenuController"
+           styleClass="root-pane" stylesheets="@styles.css"
+           prefWidth="620.0" prefHeight="480.0">
+
+    <fx:define>
+        <!-- Only one of the radio buttons can be selected at a time -->
+        <ToggleGroup fx:id="machinesGroup"/>
+    </fx:define>
+
+    <!-- 1. Background image. Low opacity so it does not distract.
+         Its size is the same as the window -->
+    <ImageView fitWidth="620.0" fitHeight="480.0" opacity="0.4" preserveRatio="false">
+        <image>
+            <Image url="@images/background.jpg"/>
+        </image>
+    </ImageView>
+
+    <!-- 2. Menu: dark panel so the text is easy to read over the image -->
+    <VBox styleClass="panel" alignment="CENTER" spacing="18.0" maxWidth="540.0" maxHeight="-Infinity">
+        <padding>
+            <Insets top="25.0" right="30.0" bottom="25.0" left="30.0"/>
+        </padding>
+
+        <Label text="CINCUENTAZO" styleClass="title"/>
+
+        <Label styleClass="subtitle" wrapText="true" textAlignment="CENTER"
+               text="In your turn, play a card without making the table sum go over 50 and then take a card from the deck. If you cannot play any card, you are out. The last player in the game wins."/>
+
+        <Label styleClass="subtitle" wrapText="true" textAlignment="CENTER"
+               text="2 to 8 and 10: add their number  |  9: adds 0&#10;J, Q, K: take 10  |  A: adds 1 or 10"/>
+
+        <Label text="How many machine players?" styleClass="info"/>
+
+        <!-- HBox: the three options side by side -->
+        <HBox alignment="CENTER" spacing="40.0">
+            <RadioButton fx:id="oneRadio" text="1" toggleGroup="$machinesGroup" onAction="#onMachinesSelected"/>
+            <RadioButton fx:id="twoRadio" text="2" toggleGroup="$machinesGroup" onAction="#onMachinesSelected"/>
+            <RadioButton fx:id="threeRadio" text="3" toggleGroup="$machinesGroup" onAction="#onMachinesSelected"/>
+        </HBox>
+
+        <!-- Disabled until the player chooses how many machines (HU-1) -->
+        <Button fx:id="playButton" text="Play" onAction="#onPlayClicked" disable="true"
+                styleClass="primary-button" prefWidth="180.0"/>
+    </VBox>
+</StackPane>

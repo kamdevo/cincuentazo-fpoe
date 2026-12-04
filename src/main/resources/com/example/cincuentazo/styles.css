@@ -1,0 +1,136 @@
+/* Styles shared by the menu and the game screens.
+   Colors chosen for the red and blue background image:
+   dark panels behind the text, white text and a soft yellow for highlights. */
+
+/* ---------- General ---------- */
+/* Very dark color behind the background image. The image has low
+   opacity, so this color makes it darker and the text easier to read */
+.root-pane {
+    -fx-background-color: #0d0d1a;
+    -fx-font-family: "Arial";
+}
+
+/* Dark semi-transparent box so the text is readable over the image */
+.panel {
+    -fx-background-color: rgba(10, 10, 25, 0.75);
+    -fx-background-radius: 12;
+    -fx-border-color: rgba(255, 255, 255, 0.2);
+    -fx-border-radius: 12;
+}
+
+.title {
+    -fx-text-fill: white;
+    -fx-font-size: 44px;
+    -fx-font-weight: bold;
+}
+
+.subtitle {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+}
+
+.info {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* Instructions and errors for the player */
+.message {
+    -fx-text-fill: #ffd54f;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.sum {
+    -fx-text-fill: white;
+    -fx-font-size: 48px;
+    -fx-font-weight: bold;
+}
+
+.radio-button {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+    -fx-background-color: #f5f5f5;
+    -fx-text-fill: #1a1a2e;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 22;
+    -fx-cursor: hand;
+}
+
+.primary-button {
+    -fx-background-color: #ffd54f;
+    -fx-text-fill: #1a1a2e;
+}
+
+/* ---------- Big cards: human hand, table card and deck ---------- */
+.card, .card-back {
+    -fx-min-width: 70;
+    -fx-max-width: 70;
+    -fx-min-height: 100;
+    -fx-max-height: 100;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+/* Face-up card */
+.card {
+    -fx-background-color: white;
+    -fx-text-fill: black;
+    -fx-border-color: #424242;
+    -fx-border-width: 2;
+}
+
+/* Hearts and diamonds */
+.card.red-card {
+    -fx-text-fill: #d32f2f;
+}
+
+/* Face-down card (the deck) */
+.card-back {
+    -fx-background-color: #c62828;
+    -fx-text-fill: white;
+    -fx-border-color: white;
+    -fx-border-width: 3;
+}
+
+/* Cards of the human hand */
+.human-card {
+    -fx-cursor: hand;
+}
+
+/* ---------- Machine players ---------- */
+.machine-box {
+    -fx-background-color: rgba(10, 10, 25, 0.75);
+    -fx-background-radius: 10;
+    -fx-border-color: rgba(255, 255, 255, 0.2);
+    -fx-border-radius: 10;
+    -fx-padding: 10 16;
+}
+
+/* Small face-down cards of the machines */
+.small-back {
+    -fx-min-width: 34;
+    -fx-min-height: 48;
+    -fx-background-color: #c62828;
+    -fx-background-radius: 4;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 4;
+}
+
+.eliminated {
+    -fx-text-fill: #ff8a80;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
