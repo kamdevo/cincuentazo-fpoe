@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- StackPane: puts the background image behind and the game on top of it -->
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.example.cincuentazo.controllers.GameController"
+           styleClass="root-pane" stylesheets="@styles.css"
+           prefWidth="800.0" prefHeight="650.0">
+
+    <!-- 1. Background image. Low opacity so it does not distract.
+         Its size is the same as the window -->
+    <ImageView fitWidth="800.0" fitHeight="650.0" opacity="0.4" preserveRatio="false">
+        <image>
+            <Image url="@images/background.jpg"/>
+        </image>
+    </ImageView>
+
+    <!-- 2. Game: info bar on top, machines and table in the center
+         and the human hand at the bottom -->
+    <BorderPane>
+        <padding>
+            <Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/>
+        </padding>
+
+        <!-- Top: whose turn it is and the game time -->
+        <top>
+            <HBox alignment="CENTER_LEFT">
+                <Label fx:id="turnLabel" text="Turn: You" styleClass="info"/>
+                <!-- Empty region that pushes the time to the right -->
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="timeLabel" text="Time: 00:00" styleClass="info"/>
+            </HBox>
+        </top>
+
+        <!-- Center: machine players, then the table panel -->
+        <center>
+            <VBox alignment="CENTER" spacing="30.0">
+
+                <!-- The controller fills this box with one small box per machine player -->
+                <HBox fx:id="machinesBox" alignment="CENTER" spacing="30.0"/>
+
+                <!-- Dark panel with the deck, the table card, the sum and the message -->
+                <VBox styleClass="panel" alignment="CENTER" spacing="15.0" prefWidth="600.0" maxWidth="-Infinity">
+                    <padding>
+                        <Insets top="15.0" right="20.0" bottom="15.0" left="20.0"/>
+                    </padding>
+
+                    <HBox alignment="CENTER" spacing="50.0">
+                        <VBox alignment="CENTER" spacing="6.0">
+                            <Label text="Deck" styleClass="info"/>
+                            <Label fx:id="deckLabel" styleClass="card-back" onMouseClicked="#onDeckClicked"/>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="6.0">
+                            <Label text="Table" styleClass="info"/>
+                            <Label fx:id="topCardLabel" styleClass="card"/>
+                        </VBox>
+                        <VBox alignment="CENTER">
+                            <Label text="Sum" styleClass="info"/>
+                            <Label fx:id="sumLabel" text="0" styleClass="sum"/>
+                            <Label text="(max 50)" styleClass="subtitle"/>
+                        </VBox>
+                    </HBox>
+
+                    <Label fx:id="messageLabel" styleClass="message" wrapText="true" textAlignment="CENTER"/>
+                </VBox>
+            </VBox>
+        </center>
+
+        <!-- Bottom: the cards of the human player (filled by the controller) -->
+        <bottom>
+            <VBox alignment="CENTER" spacing="8.0">
+                <BorderPane.margin>
+                    <Insets top="15.0"/>
+                </BorderPane.margin>
+                <Label fx:id="handTitleLabel" text="Your hand" styleClass="info"/>
+                <HBox fx:id="humanHandBox" alignment="CENTER" spacing="15.0" minHeight="110.0"/>
+            </VBox>
+        </bottom>
+    </BorderPane>
+</StackPane>
